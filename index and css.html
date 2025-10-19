@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XI RPL 2 - SMK Negeri 1 Bintan Timur</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.net.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#f8f3ec',
+                            100: '#f0e6d9',
+                            200: '#e0cdb3',
+                            300: '#d1b48c',
+                            400: '#c19b66',
+                            500: '#8B5A2B',
+                            600: '#704926',
+                            700: '#553820',
+                            800: '#3a271b',
+                            900: '#1f1615',
+                        },
+                        secondary: {
+                            50: '#fffaf0',
+                            100: '#fff5e6',
+                            200: '#ffebcc',
+                            300: '#ffe0b3',
+                            400: '#ffd699',
+                            500: '#D2B48C',
+                            600: '#a89170',
+                            700: '#7e6d54',
+                            800: '#544a38',
+                            900: '#2a261c',
+                        },
+                        accent: {
+                            500: '#A0522D'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;700&display=swap');
+        
+        :root {
+            --primary: #8B5A2B;
+            --secondary: #D2B48C;
+            --accent: #A0522D;
+            --cream: #F5F5DC;
+            --dark: #3E2723;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+            background-color: var(--cream);
+            color: #3E2723;
+        }
+        .font-display {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+        }
+        #vanta-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.6;
+            background-color: #F5F5DC;
+        }
+        .glass-card {
+            background: rgba(210, 180, 140, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 8px;
+            border: 1px solid rgba(139, 69, 19, 0.3);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+        .gradient-text {
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background: linear-gradient(90deg, var(--primary), var(--dark));
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .icon-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .icon-hover:hover {
+            transform: translateY(-5px) scale(1.05);
+        }
+        
+        .grid-pattern {
+            background-image: radial-gradient(rgba(0, 0, 0, 0.05) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        /* Organization Structure Styles */
+        .org-level-1 { background: linear-gradient(135deg, #fef7e0 0%, #f8f1dc 100%); }
+        .org-level-2 { background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%); }
+        .org-leader { border-left: 4px solid var(--primary); }
+
+        /* Gadget Responsiveness */
+        @media (max-width: 1024px) {
+            .lg\:grid-cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+
+        @media (max-width: 768px) {
+            .container { padding-left: 0.75rem; padding-right: 0.75rem; }
+            .glass-card { padding: 1rem !important; }
+            .text-4xl { font-size: 1.75rem; }
+            .text-2xl { font-size: 1.25rem; }
+            .py-20 { padding-top: 2.5rem; padding-bottom: 2.5rem; }
+            .mb-16 { margin-bottom: 2rem; }
+            .gap-6 { gap: 0.75rem; }
+            .h-48 { height: 10rem; }
+        }
+
+        @media (max-width: 480px) {
+            .text-4xl { font-size: 1.5rem; }
+            .text-2xl { font-size: 1.125rem; }
+            .glass-card { padding: 0.75rem !important; }
+            .h-48 { height: 8rem; }
+            .gap-6 { gap: 0.5rem; }
+        }
+
+        /* Video Styling */
+        .video-container {
+            position: relative;
+            overflow: hidden;
+            border-radius: 0.5rem;
+            background: #000;
+        }
+
+        .video-container video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 0.5rem;
+        }
+
+        .video-container video::-webkit-media-controls-panel {
+            background-color: rgba(0, 0, 0, 0.8);
+        }
+
+        /* Gallery Styles - SIMPEL TANPA EFEK */
+        .gallery-item {
+            position: relative;
+        }
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(45deg, rgba(139,90,43,0.9), rgba(210,180,140,0.9));
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: all 0.4s ease;
+        }
+        /* HAPUS EFEK HOVER */
+        .video-play-btn {
+            width: 60px;
+            height: 60px;
+            background: rgba(255,255,255,0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 8px;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        /* HAPUS BADGE TAHUN */
+    </style>
+</head>
+<body class="bg-[#F5F5DC]">
+    <div id="vanta-bg"></div>
+    
+    <!-- Vintage Patterns -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none opacity-10 z-0">
+        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cream-paper.png')]"></div>
+    </div>
+
+    <header class="fixed w-full z-50">
+        <nav class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center glass-card px-6 py-3 shadow-sm">
+                <a href="#" class="flex items-center space-x-3 group">
+                    <div class="w-10 h-10 rounded-full overflow-hidden transition-transform duration-300 group-hover:rotate-12">
+                        <img src="SMKN 1 BINTIM.jpg" alt="XI RPL 2 Logo" class="w-full h-full object-cover">
+                    </div>
+                    <span class="font-display text-xl font-bold bg-gradient-to-r from-primary-600 to-secondary-600 bg-clip-text text-transparent">XI RPL 2</span>
+                </a>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="nav-link text-gray-700 font-medium">Home</a>
+                    <a href="#about" class="nav-link text-gray-700 font-medium">About</a>
+                    <a href="#organization" class="nav-link text-gray-700 font-medium">Organization</a>
+                    <a href="#contact" class="nav-link text-gray-700 font-medium">Contact</a>
+                </div>
+                <button id="mobile-menu-button" class="md:hidden text-gray-700">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden mt-2 glass-card py-4 px-6">
+                <div class="flex flex-col space-y-4">
+                    <a href="#home" class="nav-link text-gray-700 font-medium">Home</a>
+                    <a href="#about" class="nav-link text-gray-700 font-medium">About</a>
+                    <a href="#organization" class="nav-link text-gray-700 font-medium">Organization</a>
+                    <a href="#contact" class="nav-link text-gray-700 font-medium">Contact</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="min-h-screen flex items-center pt-20 pb-16">
+            <div class="container mx-auto px-6">
+                <div class="flex flex-col md:flex-row items-center">
+                    <div class="md:w-1/2 mb-12 md:mb-0">
+                        <h1 class="text-5xl md:text-6xl font-display font-bold text-gray-900 leading-tight mb-6">
+                            <span class="gradient-text">XI RPL 2</span><br>
+                            Digital Future Builders
+                        </h1>
+                        <p class="text-lg text-gray-600 mb-8 max-w-lg">
+                            The elite Software Engineering class of SMK Negeri 1 Bintan Timur, shaping the future through code and creativity.
+                        </p>
+                        <div class="flex space-x-4">
+                            <a href="#about" class="bg-gradient-to-r from-primary-500 to-secondary-500 text-white font-medium py-3 px-8 rounded-full shadow-lg hover:shadow-xl transition-all duration-300">
+                                Explore More
+                            </a>
+                            <a href="#contact" class="border-2 border-gray-300 text-gray-700 font-medium py-3 px-8 rounded-full hover:border-primary-400 transition-all duration-300">
+                                Contact Us
+                            </a>
+                        </div>
+                    </div>
+                    <div class="md:w-1/2">
+                        <div class="relative group">
+                            <div class="absolute -top-6 -left-6 w-64 h-64 bg-primary-100 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob"></div>
+                            <div class="absolute -bottom-8 -right-8 w-64 h-64 bg-secondary-100 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob animation-delay-2000"></div>
+                            <div class="relative glass-card p-1 rounded-2xl overflow-hidden transition-all duration-500 group-hover:ring-4 group-hover:ring-primary-300 group-hover:shadow-2xl">
+                                <img src="bareng.jpg" alt="XI RPL 2 Class Photo" class="w-full h-auto rounded-2xl transition-transform duration-500 group-hover:scale-105">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-20 bg-white grid-pattern">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <span class="text-sm font-medium text-primary-600 bg-primary-100 px-4 py-1 rounded-full">WHO WE ARE</span>
+                    <h2 class="text-4xl font-display font-bold text-gray-900 mt-4 mb-4">About <span class="gradient-text">Our Class</span></h2>
+                    <div class="mx-auto w-24 h-1 bg-gradient-to-r from-primary-400 to-secondary-400 rounded-full"></div>
+                </div>
+                
+                <div class="flex flex-col lg:flex-row gap-12">
+                    <div class="lg:w-1/2">
+                        <div class="glass-card p-8 rounded-2xl h-full">
+                            <h3 class="text-2xl font-display font-bold text-gray-800 mb-6">Our Digital Journey</h3>
+                            <p class="text-gray-600 mb-6 leading-relaxed">
+                                XI RPL 2 is the premier Software Engineering class at SMK Negeri 1 Bintan Timur, consisting of 33 talented students passionate about technology and innovation. Under the guidance of our class advisor <strong>Ibu Endrita</strong>, we strive to become professional developers ready to compete in the global tech industry.
+                            </p>
+                            <p class="text-gray-600 mb-6 leading-relaxed">
+                                Our curriculum covers modern web and mobile development, database systems, UI/UX design, and software engineering principles, preparing us for real-world challenges.
+                            </p>
+                            <div class="flex items-center space-x-4 mt-8">
+                                <div class="flex-1 h-px bg-gray-200"></div>
+                                <span class="text-sm text-gray-500">33 Students</span>
+                                <div class="flex-1 h-px bg-gray-200"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lg:w-1/2 grid grid-cols-2 gap-6 auto-rows-fr">
+                        <div class="glass-card p-6 rounded-xl">
+                            <div class="w-12 h-12 bg-primary-100 rounded-lg flex items-center justify-center text-primary-600 mb-4 icon-hover">
+                                <i class="fas fa-code text-xl"></i>
+                            </div>
+                            <h4 class="font-display font-bold text-gray-800 mb-2">Software Development</h4>
+                            <p class="text-gray-600 text-sm">Mastering multiple programming languages to build robust applications.</p>
+                        </div>
+                        <div class="glass-card p-6 rounded-xl">
+                            <div class="w-12 h-12 bg-secondary-100 rounded-lg flex items-center justify-center text-secondary-600 mb-4 icon-hover">
+                                <i class="fas fa-mobile-alt text-xl"></i>
+                            </div>
+                            <h4 class="font-display font-bold text-gray-800 mb-2">App Development</h4>
+                            <p class="text-gray-600 text-sm">Creating mobile solutions with cutting-edge technologies.</p>
+                        </div>
+                        <div class="glass-card p-6 rounded-xl">
+                            <div class="w-12 h-12 bg-primary-100 rounded-lg flex items-center justify-center text-primary-600 mb-4 icon-hover">
+                                <i class="fas fa-database text-xl"></i>
+                            </div>
+                            <h4 class="font-display font-bold text-gray-800 mb-2">Database Systems</h4>
+                            <p class="text-gray-600 text-sm">Designing efficient data structures for complex applications.</p>
+                        </div>
+                        <div class="glass-card p-6 rounded-xl">
+                            <div class="w-12 h-12 bg-secondary-100 rounded-lg flex items-center justify-center text-secondary-600 mb-4 icon-hover">
+                                <i class="fas fa-paint-brush text-xl"></i>
+                            </div>
+                            <h4 class="font-display font-bold text-gray-800 mb-2">UI/UX Design</h4>
+                            <p class="text-gray-600 text-sm">Crafting intuitive interfaces and seamless user experiences.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Organization Section -->
+        <section id="organization" class="py-20 bg-gradient-to-br from-gray-50 to-primary-50">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <span class="text-sm font-medium text-primary-600 bg-primary-100 px-4 py-1 rounded-full">OUR TEAM</span>
+                    <h2 class="text-4xl font-display font-bold text-gray-900 mt-4 mb-4">Class <span class="gradient-text">Organization</span></h2>
+                    <div class="mx-auto w-24 h-1 bg-gradient-to-r from-primary-400 to-secondary-400 rounded-full"></div>
+                </div>
+                
+                <!-- Class Advisor Kelas 11 -->
+
+
+
+
+                            <div class="md:mr-8 mb-6 md:mb-0">
+                                <div class="w-32 h-32 rounded-full bg-gradient-to-r from-primary-400 to-secondary-400 p-1">
+                                    <div class="w-full h-full rounded-full bg-white overflow-hidden">
+                                        <img src="endrita.jpg" alt="Class Advisor Kelas 11" class="w-full h-full object-cover">
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-display font-bold text-gray-800">Ibu Endrita</h3>
+                                <span class="inline-block bg-gradient-to-r from-primary-100 to-secondary-100 text-primary-800 text-sm font-medium px-3 py-1 rounded-full mt-2">Wali Kelas XI</span>
+                                <p class="text-gray-600 mt-4">
+                                    
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Executive Board -->
+                <div class="grid lg:grid-cols-2 gap-8 mb-16">
+                    <div>
+                        <h3 class="text-xl font-display font-bold text-center mb-6 text-primary-700">📋 Executive Board</h3>
+                        <div class="glass-card rounded-2xl overflow-hidden">
+                            <table class="w-full">
+                                <thead class="bg-gradient-to-r from-primary-600 to-secondary-600 text-white">
+                                    <tr><th class="py-3 px-6 text-left font-display">Position</th><th class="py-3 px-6 text-left font-display">Name</th><th class="py-3 px-6 text-left font-display">Key Responsibilities</th></tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-200">
+                                    <tr class="org-level-1 hover:bg-primary-50 transition-colors org-leader">
+                                        <td class="py-4 px-6 font-bold text-primary-600">👑 Ketua Kelas</td>
+                                        <td class="py-4 px-6 flex items-center">
+                                            <div class="w-10 h-10 rounded-full bg-gradient-to-r from-primary-400 to-secondary-400 p-0.5 mr-3">
+                                                <img src="Arya Pratama.jpg" alt="Class President" class="w-full h-full rounded-full object-cover">
+                                            </div>
+                                            Arya Pratama
+                                        </td>
+                                        <td class="py-4 px-6 text-gray-600">Lead meetings • Represent class • Coordinate with teachers</td>
+                                    </tr>
+                                    <tr class="org-level-2 hover:bg-primary-50 transition-colors">
+                                        <td class="py-4 px-6 font-bold text-secondary-600">🤝 Wakil Ketua</td>
+                                        <td class="py-4 px-6 flex items-center">
+                                            <div class="w-10 h-10 rounded-full bg-gradient-to-r from-secondary-400 to-primary-400 p-0.5 mr-3">
+                                                <img src="Johari Prasetyo.jpg" alt="Vice President" class="w-full h-full rounded-full object-cover">
+                                            </div>
+                                            Johari Prasetyo
+                                        </td>
+                                        <td class="py-4 px-6 text-gray-600">Assist president • Lead when absent • Coordinate activities</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Administrative Team -->
+                    <div>
+                        <h3 class="text-xl font-display font-bold text-center mb-6 text-secondary-700">📝 Administrative Team</h3>
+                        <div class="glass-card rounded-2xl overflow-hidden">
+                            <table class="w-full">
+                                <thead class="bg-gradient-to-r from-secondary-600 to-primary-600 text-white">
+                                    <tr><th class="py-3 px-6 text-left font-display">Position</th><th class="py-3 px-6 text-left font-display">Name</th><th class="py-3 px-6 text-left font-display">Key Responsibilities</th></tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-200">
+                                    <tr class="org-level-1 hover:bg-primary-50 transition-colors org-leader">
+                                        <td class="py-4 px-6 font-bold text-primary-600">✍️ Sekretaris</td>
+                                        <td class="py-4 px-6 flex items-center">
+                                            <div class="w-10 h-10 rounded-full bg-gradient-to-r from-primary-400 to-secondary-400 p-0.5 mr-3">
+                                                <img src="Maura Lutviana Putri.jpg" alt="Secretary" class="w-full h-full rounded-full object-cover">
+                                            </div>
+                                            Maura Lutviana Putri
+                                        </td>
+                                        <td class="py-4 px-6 text-gray-600">Record minutes • Handle documents • Manage announcements</td>
+                                    </tr>
+                                    <tr class="org-level-2 hover:bg-primary-50 transition-colors">
+                                        <td class="py-4 px-6 font-bold text-secondary-600">📱 Wakil Sekretaris</td>
+                                        <td class="py-4 px-6 flex items-center">
+                                            <div class="w-10 h-10 rounded-full bg-gradient-to-r from-secondary-400 to-primary-400 p-0.5 mr-3">
+                                                <img src="Renaldy Fransius.jpg" alt="Vice Secretary" class="w-full h-full rounded-full object-cover">
+                                            </div>
+                                            Renaldy Fransius
+                                        </td>
+                                        <td class="py-4 px-6 text-gray-600">Assist secretary • Manage digital files • Documentation support</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Financial Team -->
+                <div class="grid lg:grid-cols-2 gap-8 mb-16">
+                    <div>
+                        <h3 class="text-xl font-display font-bold text-center mb-6 text-accent-600">💰 Financial Team</h3>
+                        <div class="glass-card rounded-2xl overflow-hidden">
+                            <table class="w-full">
+                                <thead class="bg-gradient-to-r from-accent-500 to-primary-600 text-white">
+                                    <tr><th class="py-3 px-6 text-left font-display">Position</th><th class="py-3 px-6 text-left font-display">Name</th><th class="py-3 px-6 text-left font-display">Key Responsibilities</th></tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-200">
+                                    <tr class="org-level-1 hover:bg-primary-50 transition-colors org-leader">
+                                        <td class="py-4 px-6 font-bold text-accent-600">💵 Bendahara</td>
+                                        <td class="py-4 px-6 flex items-center">
+                                            <div class="w-10 h-10 rounded-full bg-gradient-to-r from-accent-500 to-primary-400 p-0.5 mr-3">
+                                                <img src="Dewi Novita sari.jpg" alt="Treasurer" class="w-full h-full rounded-full object-cover">
+                                            </div>
+                                            Dewi Novita Sari
+                                        </td>
+                                        <td class="py-4 px-6 text-gray-600">Manage funds • Financial reporting • Collect contributions</td>
+                                    </tr>
+                                    <tr class="org-level-2 hover:bg-primary-50 transition-colors">
+                                        <td class="py-4 px-6 font-bold text-primary-600">📊 Wakil Bendahara</td>
+                                        <td class="py-4 px-6 flex items-center">
+                                            <div class="w-10 h-10 rounded-full bg-gradient-to-r from-primary-400 to-accent-400 p-0.5 mr-3">
+                                                <img src="Farah Andinia.jpg" alt="Vice Treasurer" class="w-full h-full rounded-full object-cover">
+                                            </div>
+                                            Farah Andinia
+                                        </td>
+                                        <td class="py-4 px-6 text-gray-600">Assist treasurer • Record transactions • Financial reports</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Organizational Chart Legend -->
+                <div class="text-center mb-16">
+                    <div class="glass-card inline-flex items-center space-x-4 p-4 rounded-xl">
+                        <div class="w-3 h-3 bg-primary-500 rounded-full"></div>
+                        <span class="text-sm text-gray-600">Primary Leader</span>
+                        <div class="w-3 h-3 bg-secondary-500 rounded-full"></div>
+                        <span class="text-sm text-gray-600">Vice/Assistant</span>
+                    </div>
+                </div>
+
+                <!-- COMPREHENSIVE CLASS MOMENTS GALLERY - SIMPEL -->
+                <div class="mb-20">
+                    <div class="text-center mb-12">
+                        <span class="text-sm font-medium text-primary-600 bg-primary-100 px-4 py-1 rounded-full">📸 MEMORIES</span>
+                        <h2 class="text-4xl font-display font-bold text-gray-900 mt-4 mb-4">Our Precious <span class="gradient-text">Moments</span></h2>
+                        <div class="mx-auto w-24 h-1 bg-gradient-to-r from-primary-400 to-secondary-400 rounded-full"></div>
+                    </div>
+
+                    <!-- 1. KENANGAN KELAS 10 - SIMPEL -->
+                    <div class="mb-16">
+                        <h3 class="text-2xl font-display font-bold text-center mb-8 text-primary-700">🎓 Kenangan Kelas 10 Bersama Ibu Septiana </h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+                            <div class="glass-card p-1 rounded-xl">
+                                <img src="XRPL.jpg" alt="Kelas 10" class="w-full h-48 object-cover rounded-lg">
+                            </div>
+                            <div class="glass-card p-1 rounded-xl">
+                                <img src="P5XRPL2.jpg" alt="Project p5" class="w-full h-48 object-cover rounded-lg">
+                            </div>
+                            <div class="glass-card p-1 rounded-xl">
+                                <img src="P5XRPL (2).jpg" alt="pameran" class="w-full h-48 object-cover rounded-lg">
+                            </div>
+                            <div class="glass-card p-1 rounded-xl">
+                                <img src="jalan.jpg" alt="jalanjalan" class="w-full h-48 object-cover rounded-lg">
+                            </div>
+                        </div>
+                    </div>
+
+            
+
+                    <!-- 3. MOMENT RANDOM (WITH VIDEO) - SIMPEL -->
+                    <div class="mb-16">
+                        <h3 class="text-2xl font-display font-bold text-center mb-8 text-accent-600">🎲 Random Moments 🎲</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+                            <div class="glass-card p-1 rounded-xl">
+                                <img src="random hormat.jpg" alt="harus nasionalis dong" class="w-full h-48 object-cover rounded-lg">
+                            </div>
+                            <!-- VIDEO ITEM -->
+                            <div class="glass-card p-1 rounded-xl">
+                                <div class="video-container h-32 sm:h-40 md:h-48">
+                                    <video poster="template.jpg" controls preload="metadata" class="rounded-lg">
+                                        <source src="video jalan.mp4" type="video/mp4">
+                                        Your browser does not support the video tag.
+                                    </video>
+                                </div>
+                            </div>
+                            <div class="glass-card p-1 rounded-xl">
+                                <img src="random love.jpg" alt="love" class="w-full h-48 object-cover rounded-lg">
+                            </div>
+                            <div class="glass-card p-1 rounded-xl">
+                                <img src="kaka.jpg" alt="kaka kaka ges" class="w-full h-48 object-cover rounded-lg">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4. MOMENT KELAS 11 SEKARANG - ENDRIITA - SIMPEL -->
+                    <div class="mb-16">
+                        <h3 class="text-2xl font-display font-bold text-center mb-8 text-primary-700">🚀 Kelas 11 - Current Moments 🔥</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+                            <div class="glass-card p-1 rounded-xl">
+                                <img src="nongki.jpg"  class="w-full h-48 object-cover rounded-lg">
+                            </div>
+                            <div class="glass-card p-1 rounded-xl">
+                                <img src="sama.jpg" class="w-full h-48 object-cover rounded-lg">
+                            </div>
+                            <div class="glass-card p-1 rounded-xl">
+                                <img src="sama sama.jpg"  class="w-full h-48 object-cover rounded-lg">
+                            </div>
+                            <div class="glass-card p-1 rounded-xl">
+                                <img src="ciwi.jpg" class="w-full h-48 object-cover rounded-lg">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-20 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <span class="text-sm font-medium text-primary-600 bg-primary-100 px-4 py-1 rounded-full">GET IN TOUCH</span>
+                    <h2 class="text-4xl font-display font-bold text-gray-900 mt-4 mb-4">Contact <span class="gradient-text">Information</span></h2>
+                    <div class="mx-auto w-24 h-1 bg-gradient-to-r from-primary-400 to-secondary-400 rounded-full"></div>
+                </div>
+                
+                <div class="flex flex-col lg:flex-row gap-12">
+                    <div class="lg:w-1/2">
+                        <div class="glass-card p-8 rounded-2xl h-full">
+                            <h3 class="text-2xl font-display font-bold text-gray-800 mb-6">Contact Details</h3>
+                            <div class="space-y-6">
+                                <div class="flex items-start">
+                                    <div class="w-10 h-10 rounded-full bg-primary-100 flex items-center justify-center flex-shrink-0 mr-4">
+                                        <i class="fas fa-map-marker-alt text-primary-600"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-lg mb-1">Location</h4>
+                                        <p class="text-gray-600">SMK Negeri 1 Bintan Timur<br>
+                                        Jl. KORINDO KM.20 Kelurahan Sungai Lekop<br>
+                                        Kecamatan Bintan Timur, Kepulauan Riau 29151</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <div class="w-10 h-10 rounded-full bg-primary-100 flex items-center justify-center flex-shrink-0 mr-4">
+                                        <i class="fas fa-envelope text-primary-600"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-lg mb-1">Email</h4>
+                                        <p class="text-gray-600">Not Available</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <div class="w-10 h-10 rounded-full bg-primary-100 flex items-center justify-center flex-shrink-0 mr-4">
+                                        <i class="fas fa-phone text-primary-600"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-lg mb-1">Phone</h4>
+                                        <p class="text-gray-600">Not Available</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lg:w-1/2">
+                        <div class="glass-card p-8 rounded-2xl h-full">
+                            <h3 class="text-2xl font-display font-bold text-gray-800 mb-6">Social Media</h3>
+                            <div class="space-y-6">
+                                <div class="flex items-start">
+                                    <div class="w-10 h-10 rounded-full bg-primary-100 flex items-center justify-center flex-shrink-0 mr-4">
+                                        <i class="fab fa-instagram text-primary-600"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-lg mb-1">Instagram</h4>
+                                        <p class="text-gray-600">@authentic.twoelve</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <div class="w-10 h-10 rounded-full bg-primary-100 flex items-center justify-center flex-shrink-0 mr-4">
+                                        <i class="fab fa-twitter text-primary-600"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-lg mb-1">Twitter</h4>
+                                        <p class="text-gray-600">Not Found</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <div class="w-10 h-10 rounded-full bg-primary-100 flex items-center justify-center flex-shrink-0 mr-4">
+                                        <i class="fab fa-youtube text-primary-600"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-lg mb-1">YouTube</h4>
+                                        <p class="text-gray-600">Not Found</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-gray-900 text-white py-16">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between">
+                <div class="mb-10 md:mb-0">
+                    <a href="#" class="flex items-center space-x-3">
+                        <div class="w-10 h-10 rounded-full overflow-hidden">
+                            <img src="SMKN 1 BINTIM.jpg" alt="XI RPL 2 Logo" class="w-full h-full object-cover">
+                        </div>
+                        <span class="font-display text-xl font-bold bg-gradient-to-r from-primary-400 to-secondary-400 bg-clip-text text-transparent">XI RPL 2</span>
+                    </a>
+                    <p class="mt-4 text-gray-400 max-w-xs">
+                        Software Engineering Class<br>
+                        SMK Negeri 1 Bintan Timur<br>
+                        Kepulauan Riau, Indonesia
+                    </p>
+                    <div class="flex space-x-4 mt-6">
+                        <a href="https://www.instagram.com/authentic.twoelve?igsh=MW5mbHNyM3p0eGp1dQ==" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center text-gray-300 hover:text-white hover:bg-primary-500 transition-all">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center text-gray-300 hover:text-white hover:bg-blue-500 transition-all">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center text-gray-300 hover:text-white hover:bg-red-500 transition-all">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-8">
+                    <div>
+                        <h4 class="text-lg font-display font-bold mb-4">Quick Links</h4>
+                        <ul class="space-y-3">
+                            <li><a href="#home" class="text-gray-400 hover:text-white transition-all">Home</a></li>
+                            <li><a href="#about" class="text-gray-400 hover:text-white transition-all">About</a></li>
+                            <li><a href="#organization" class="text-gray-400 hover:text-white transition-all">Organization</a></li>
+                            <li><a href="#contact" class="text-gray-400 hover:text-white transition-all">Contact</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="text-lg font-display font-bold mb-4">Resources</h4>
+                        <ul class="space-y-3">
+                            <li><a href="#" class="text-gray-400 hover:text-white transition-all">Learning Materials</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-white transition-all">Student Projects</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-white transition-all">Tech News</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-white transition-all">Career Guidance</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="text-lg font-display font-bold mb-4">School Info</h4>
+                        <ul class="space-y-3">
+                            <li><a href="https://smkn1bintantimur.sch.id/" class="text-gray-400 hover:text-white transition-all">SMKN 1 Bintan Timur</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-white transition-all">Academic Calendar</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-white transition-all">Events</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-white transition-all">Achievements</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-500 text-sm">©2025/2026 XI RPL 2 SMK Negeri 1 Bintan Timur. All rights reserved.</p>
+               
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Vanta.js background
+        VANTA.WAVES({
+            el: "#vanta-bg",
+            mouseControls: true,
+            touchControls: true,
+            gyroControls: false,
+            minHeight: 200.00,
+            minWidth: 200.00,
+            scale: 1.00,
+            scaleMobile: 1.00,
+            color: 0x8B5A2B,
+            shininess: 5.00,
+            waveHeight: 15.00,
+            waveSpeed: 0.50,
+            zoom: 0.75
+        });
+
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                window.scrollTo({
+                    top: target.offsetTop - 100,
+                    behavior: 'smooth'
+                });
+                if (!mobileMenu.classList.contains('hidden')) {
+                    mobileMenu.classList.add('hidden');
+                }
+            });
+        });
+
+        // Header scroll effect
+        const header = document.querySelector('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('shadow-md');
+            } else {
+                header.classList.remove('shadow-md');
+            }
+        });
+
+        // Initialize feather icons
+        feather.replace();
+    </script>
+</body>
+</html>
